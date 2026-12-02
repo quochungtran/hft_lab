@@ -1,0 +1,5 @@
+CompileFlags:
+  CompilationDatabase: build/clang-debug
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: None

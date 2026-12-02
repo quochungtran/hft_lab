@@ -1,0 +1,26 @@
+---
+BasedOnStyle: LLVM
+Standard: c++20
+IndentWidth: 4
+ColumnLimit: 100
+AccessModifierOffset: -4
+PointerAlignment: Left
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AlwaysBreakTemplateDeclarations: Yes
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: NextLine
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^"'            # our own headers first
+    Priority: 1
+  - Regex: '^<(gtest|gmock|benchmark)/'
+    Priority: 2
+  - Regex: '^<.*\.h>'      # C and system headers
+    Priority: 3
+  - Regex: '^<.*>'         # C++ standard library
+    Priority: 4
+SortIncludes: CaseSensitive
+InsertNewlineAtEOF: true
+...

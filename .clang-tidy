@@ -1,0 +1,35 @@
+---
+# Rule from PLAN.md: a check is disabled only with a written reason.
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  modernize-*,
+  cppcoreguidelines-*,
+  readability-*,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -bugprone-easily-swappable-parameters,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -cppcoreguidelines-pro-type-reinterpret-cast
+
+# Reasons:
+#   modernize-use-trailing-return-type   style only; `auto f() -> int` everywhere adds noise
+#   readability-identifier-length        `i`, `n`, `px`, `qty` are clear in this domain
+#   *-magic-numbers (both aliases)       binary protocol offsets and test values are numbers
+#                                        by nature; name them where it helps, not by rule
+#   bugprone-easily-swappable-parameters fires on every (price, qty) pair; use strong types
+#                                        where it matters instead
+#   pro-bounds-pointer-arithmetic        parsing an mmap'd byte stream needs pointer arithmetic
+#   pro-type-reinterpret-cast            needed for mmap / socket buffers; field decoding still
+#                                        goes through std::memcpy (see week 3)
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*/hft_lab/(common|feed|book|queue|log|risk|sim|src|tests|bench)/.*'
+FormatStyle: file
+CheckOptions:
+  - key: readability-function-cognitive-complexity.IgnoreMacros
+    value: true
+...
